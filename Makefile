@@ -15,7 +15,7 @@ FS_TABELAS = fs_vendedor_vendas \
              fs_vendedor_pagamentos \
              fs_vendedor_produto
 
-.PHONY: features
+.PHONY: features abt
 
 # Uma tabela por vez: o SQLite não aceita duas escritas ao mesmo tempo (não use make -j).
 features:
@@ -24,3 +24,9 @@ features:
 		$(PYTHON) src/elt/ingestaofeature_store.py --table $$t \
 			--dt_start $(DT_START) --dt_stop $(DT_STOP) --dt_period monthly || exit 1; \
 	done
+
+# ABT de treino (todas as safras, com flChurn) e fs_join (última safra, para o predict).
+# Não depende de features de propósito: pipeline completo é make features abt.
+abt:
+	$(PYTHON) src/elt/rodar_sql.py src/elt/abt_churn.sql
+	$(PYTHON) src/elt/rodar_sql.py src/elt/fs_join.sql
