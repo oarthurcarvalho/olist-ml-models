@@ -15,7 +15,7 @@ FS_TABELAS = fs_vendedor_vendas \
              fs_vendedor_pagamentos \
              fs_vendedor_produto
 
-.PHONY: features abt
+.PHONY: features abt train predict
 
 # Uma tabela por vez: o SQLite não aceita duas escritas ao mesmo tempo (não use make -j).
 features:
@@ -30,3 +30,11 @@ features:
 abt:
 	$(PYTHON) src/elt/rodar_sql.py src/elt/abt_churn.sql
 	$(PYTHON) src/elt/rodar_sql.py src/elt/fs_join.sql
+
+# Treina com a abt_olist_churn e salva models/churn_olist_lgbm.pkl (~35 s).
+train:
+	$(PYTHON) src/ml/train.py
+
+# Scores da última safra (tabela fs_join) com o modelo salvo pelo train.
+predict:
+	$(PYTHON) src/ml/predict.py

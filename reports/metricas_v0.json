@@ -1,0 +1,11 @@
+{
+  "versao": "v0",
+  "descricao": "train.py original (2023) sem mudanças: split aleatório por linha, OOT = 2018-01-01, treino inclui safras posteriores ao OOT",
+  "data": "2026-12-02",
+  "commit": "8da2b2c",
+  "safra_oot": "2018-01-01",
+  "linhas_abt": 15581,
+  "auc_train": 0.9997,
+  "auc_test": 0.8457,
+  "auc_oot": 0.8437
+}
