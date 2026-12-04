@@ -4,6 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 venv/
+.venv/
 
 # Dados e modelos (o olist.db vem pela seção Dados do README)
 *.db
