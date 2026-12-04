@@ -9,7 +9,14 @@ ativos devem parar de vender nos próximos 45 dias.
 
 O pipeline lê um banco SQLite, `data/olist.db`, que **não está no git** (cerca de 100 MB).
 
-**De onde vem:** <!-- TODO: link de onde o olist.db foi baixado -->
+**De onde vem:** os dados são o
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce),
+do Kaggle.
+
+> **Atenção:** o Kaggle entrega 9 CSVs com nomes em inglês (`olist_orders_dataset`,
+> `order_id`...). As queries deste repo leem uma versão em SQLite com tabelas e colunas
+> traduzidas (`pedido`, `idPedido`...), que não tem link público. Converter os CSVs
+> para esse formato ainda não está automatizado: é o primeiro item da v2. Até lá, o `pytest` aponta as tabelas e colunas que faltarem.
 
 **Onde colocar:** salve o arquivo como `data/olist.db`, na raiz do repo. A pasta `data/`
 já existe e está no `.gitignore` (`*.db`), então o banco nunca vai para um commit.
@@ -61,8 +68,3 @@ eles são os de `reports/metricas_v0.json`: 0,9997, 0,8457 e 0,8437.
 
 As safras vão de 2017-01-01 a 2018-07-01. Para mudar:
 `make features DT_START=2017-03-01 DT_STOP=2018-06-01`.
-
-## Créditos
-
-Projeto base do curso do [Téo Me Why](https://github.com/TeoMeWhy) (2023).
-As correções, a EDA e o app são deste repo.
