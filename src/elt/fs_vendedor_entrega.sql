@@ -32,8 +32,16 @@ SELECT
     '{date}' AS dtReferencia,
     DATE('now') AS dtIngestion,
     idVendedor,
-    COUNT(DISTINCT CASE WHEN date(coalesce(dtEntregue, '{date}')) > date(dtEstimativaEntrega) THEN idPedido END) / COUNT(DISTINCT CASE WHEN descSituacao = 'delivered' THEN idPedido END) AS pctPedidoAtraso,
-    count(distinct case when descSituacao = 'canceled' then idPedido end) / count(distinct idPedido) AS pctPedidoCancelado,
+    -- Dos pedidos que já deviam ter chegado (prazo vencido, sem cancelados/indisponíveis),
+    -- a fração entregue depois do prazo ou ainda não entregue. Sem pedido com prazo vencido: NULL.
+    1.0 * COUNT(DISTINCT CASE WHEN date(dtEstimativaEntrega) < '{date}'
+                               AND descSituacao NOT IN ('canceled', 'unavailable')
+                               AND date(coalesce(dtEntregue, '{date}')) > date(dtEstimativaEntrega)
+                              THEN idPedido END)
+        / COUNT(DISTINCT CASE WHEN date(dtEstimativaEntrega) < '{date}'
+                               AND descSituacao NOT IN ('canceled', 'unavailable')
+                              THEN idPedido END) AS pctPedidoAtraso,
+    1.0 * count(distinct case when descSituacao = 'canceled' then idPedido end) / count(distinct idPedido) AS pctPedidoCancelado,
     avg(totalFrente) as avgFrete,
     -- percentile(totalFrente, 0.5) as medianFrete,
     max(totalFrente) as maxFrete,

@@ -34,7 +34,7 @@ tb_summary AS (
       avg(vlNota) as avgNota,
       min(vlNota) as minNota,
       max(vlNota) as maxNota,
-      count(vlNota) / count(idPedido) as pctAvaliacao
+      1.0 * count(vlNota) / count(idPedido) as pctAvaliacao
 
   FROM tb_join
 

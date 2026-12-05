@@ -26,7 +26,7 @@ tb_summary AS (
         avg(vlPreco) AS avgValorProduto,
         max(vlPreco) AS maxValorProduto,
         min(vlPreco) AS minValorProduto,
-        count(idProduto) / count(distinct idPedido) as avgProdutoPedido
+        1.0 * count(idProduto) / count(distinct idPedido) as avgProdutoPedido
 
   FROM tb_pedido_item
   
